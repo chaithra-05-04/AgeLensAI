@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AgeLensAI Report</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<h1>AgeLensAI Medical Report</h1>
+
+<h2>Chronological Age: {{ result.age }}</h2>
+<h2>Biological Age: {{ result.bio }}</h2>
+<h2>Risk Level: {{ result.risk }}</h2>
+
+<!-- Hidden values -->
+<div id="data"
+     data-age="{{ result.age }}"
+     data-bio="{{ result.bio }}">
+</div>
+
+<canvas id="chart"></canvas>
+
+<script>
+
+const dataDiv = document.getElementById("data");
+
+const age = parseFloat(dataDiv.dataset.age);
+const bio = parseFloat(dataDiv.dataset.bio);
+
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Chronological Age', 'Biological Age'],
+        datasets: [{
+            label: 'Age Comparison',
+            data: [age, bio],
+            backgroundColor: [
+                '#667eea',
+                '#764ba2'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: false
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+<h2>BIOAI Dashboard</h2>
+<a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+
+<h3>Welcome {{username}}</h3>
+
+<div class="card">
+
+<form method="POST">
+
+<input name="age" placeholder="Age" required>
+<input name="height" placeholder="Height" required>
+<input name="weight" placeholder="Weight" required>
+<input name="sleep" placeholder="Sleep Hours" required>
+<input name="exercise" placeholder="Exercise Minutes" required>
+
+<select name="smoking">
+<option value="0">No Smoking</option>
+<option value="1">Smoking</option>
+</select>
+
+<select name="alcohol">
+<option value="0">No Alcohol</option>
+<option value="1">Alcohol</option>
+</select>
+
+<input name="stress" placeholder="Stress" required>
+<input name="bp" placeholder="Blood Pressure" required>
+
+<button>Predict</button>
+
+</form>
+
+</div>
+
+{% if result %}
+
+<div class="card">
+
+<h3>Prediction Result</h3>
+
+<p>Biological Age: {{result.bio}}</p>
+<p>Age Gap: {{result.diff}}</p>
+<p>Risk Level: {{result.risk}}</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
